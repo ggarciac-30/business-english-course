@@ -1,0 +1,154 @@
+/* ==========================================================================
+   NAVIDAD.CSS — Estilos de temporada. Solo aplican cuando navidad.js
+   activa la temporada (agrega .whatsapp-float--xmas y el canvas de nieve).
+   Para retirar todo: quitar este <link> y el <script> de navidad.js.
+   ========================================================================== */
+
+/* Capa de nieve: por encima del contenido, debajo del botón de WhatsApp */
+.nieve-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 140;
+}
+
+/* Botón de WhatsApp: logo con gorro de Santa, sin círculo verde detrás.
+   Ciclo de 5 s: reposo → se inclina → rebota → se asienta con destellos. */
+.whatsapp-float.whatsapp-float--xmas {
+  width: 76px;
+  height: 76px;
+  right: 14px;
+  bottom: 14px;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+  z-index: 160;
+}
+.whatsapp-float.whatsapp-float--xmas:hover { background: none; transform: scale(1.08); }
+.whatsapp-float.whatsapp-float--xmas:active { transform: scale(0.92); }
+
+.whatsapp-float--xmas img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+  transform-origin: 50% 90%;
+  animation: wa-xmas 5s ease-in-out infinite;
+}
+@keyframes wa-xmas {
+  0%, 60%, 100% { transform: rotate(0) scale(1, 1) translateY(0); }
+  68%  { transform: rotate(-9deg) scale(1, 1) translateY(0); }
+  76%  { transform: rotate(7deg) scale(1.06, 0.94) translateY(-6px); }
+  84%  { transform: rotate(-3deg) scale(0.98, 1.02) translateY(0); }
+  92%  { transform: rotate(1deg) scale(1, 1) translateY(0); }
+}
+
+/* Destellos dorados al asentarse */
+.whatsapp-float--xmas .wa-spark {
+  position: absolute;
+  color: #e0b84a;
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 0 6px rgba(255, 242, 117, 0.8);
+  animation: wa-spark 5s ease-out infinite;
+}
+.whatsapp-float--xmas .wa-spark--1 { top: 4px; left: -6px; }
+.whatsapp-float--xmas .wa-spark--2 { bottom: 10px; right: -6px; animation-delay: 0.25s; }
+@keyframes wa-spark {
+  0%, 84%, 100% { opacity: 0; transform: scale(0); }
+  90% { opacity: 1; transform: scale(1.25); }
+  95% { opacity: 1; transform: scale(1); }
+}
+
+/* Globo: aparece a los 2 s, se va solo a los 10 s, vuelve con el mouse */
+.whatsapp-float--xmas .wa-tip {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fff;
+  color: #1f2937;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  line-height: 1.35;
+  text-align: right;
+  padding: 8px 12px;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  animation: wa-tip 10s ease forwards;
+}
+.whatsapp-float--xmas .wa-tip b { font-weight: 700; color: var(--color-primary); }
+.whatsapp-float--xmas .wa-tip::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  transform: translateY(-50%) rotate(45deg);
+}
+@keyframes wa-tip {
+  0%, 20%  { opacity: 0; }
+  25%, 90% { opacity: 1; }
+  100%     { opacity: 0; }
+}
+
+/* Regalo (colores de la marca) que asoma cada 25 s */
+.whatsapp-float--xmas .wa-gift {
+  position: absolute;
+  left: -26px;
+  top: 4px;
+  width: 34px;
+  height: 34px;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.25));
+  animation: wa-gift 25s ease-out infinite;
+}
+@keyframes wa-gift {
+  0%, 72%   { opacity: 0; transform: translate(26px, 20px) scale(0.2) rotate(0); }
+  74%       { opacity: 1; transform: translate(0, -16px) scale(1.2) rotate(-12deg); }
+  76%       { opacity: 1; transform: translate(0, -10px) scale(1) rotate(8deg); }
+  78%       { opacity: 1; transform: translate(0, -12px) scale(1) rotate(-4deg); }
+  79.5%     { opacity: 1; transform: translate(0, -10px) scale(1) rotate(0); }
+  81%, 100% { opacity: 0; transform: translate(26px, 20px) scale(0.2); }
+}
+
+/* Hover: se queda quieto, con destellos y globo visibles */
+.whatsapp-float--xmas:hover img,
+.whatsapp-float--xmas:focus-visible img { animation: none; }
+.whatsapp-float--xmas:hover .wa-spark,
+.whatsapp-float--xmas:focus-visible .wa-spark { animation: none; opacity: 1; transform: scale(1); }
+.whatsapp-float--xmas:hover .wa-tip,
+.whatsapp-float--xmas:focus-visible .wa-tip { animation: none; opacity: 1; }
+
+/* El botón "regresar arriba" se recorre para no encimarse con el botón grande */
+.temporada-navidad .scroll-top-btn { right: calc(var(--space-lg) + 96px); }
+
+@media (max-width: 768px) {
+  .whatsapp-float.whatsapp-float--xmas { width: 66px; height: 66px; }
+  .whatsapp-float--xmas .wa-tip { font-size: 12px; padding: 6px 10px; }
+}
+@media (max-width: 576px) {
+  .temporada-navidad .scroll-top-btn { right: var(--space-lg); bottom: calc(var(--space-lg) + 76px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float--xmas img,
+  .whatsapp-float--xmas .wa-spark,
+  .whatsapp-float--xmas .wa-gift { animation: none; }
+  .whatsapp-float--xmas .wa-tip { animation: none; opacity: 1; }
+}
+
+/* Sin el anillo de pulso cuadrado del botón normal (el gorro ya llama la atención) */
+.whatsapp-float.whatsapp-float--xmas.pulse { animation: none; box-shadow: none; }
