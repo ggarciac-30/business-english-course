@@ -14,9 +14,9 @@ function initWhatsappFloat() {
   /* ------------------------------------------------------------------------
      Configuración — se lee de data-attributes en el HTML para que sea
      fácil de editar sin tocar JS:
-     <a data-whatsapp-float data-phone="525573348141" data-message="Hola...">
+     <a data-whatsapp-float data-phone="5215573348141" data-message="Hola...">
      ------------------------------------------------------------------------ */
-  const phone = button.getAttribute('data-phone') || '525573348141';
+  const phone = button.getAttribute('data-phone') || '5215573348141';
   const defaultMessage =
     button.getAttribute('data-message') ||
     'Hola, me gustaría recibir información sobre los cursos de inglés.';
