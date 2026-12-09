@@ -94,7 +94,7 @@ function initFormValidation() {
       return;
     }
 
-    /* Envía el teléfono normalizado a 10 dígitos (ej. 5529728886) */
+    /* Envía el teléfono normalizado a 10 dígitos (ej. 5512345678) */
     const phoneField = form.querySelector('[name="phone"]');
     if (phoneField) {
       const { digits } = validateMexicanPhone(phoneField.value);
